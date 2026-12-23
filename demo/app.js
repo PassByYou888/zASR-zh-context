@@ -99,6 +99,21 @@ function renderResult(result) {
     ? `${Math.round(result.elapsed_ms)} ms`
     : `${(result.elapsed_ms / 1000).toFixed(2)} s`;
 
+  const llm = result.llm_polish || {};
+  const llmStat = $("stat-llm");
+  if (!llm.enabled) {
+    llmStat.textContent = "关闭";
+  } else if (llm.ok && llm.applied) {
+    llmStat.textContent = "已润色";
+  } else if (llm.ok) {
+    llmStat.textContent = "未改动";
+  } else {
+    llmStat.textContent = "已回退";
+  }
+  if (llm.enabled && !llm.ok) {
+    showError(`LLM 润色未生效，已保留确定性结果：${llm.error || "未知原因"}`);
+  }
+
   renderChanges(result);
 
   const rawHotwords = $("hotwords").value;
@@ -127,9 +142,14 @@ function renderResult(result) {
   }
 
   const polishNames = (result.polish?.changes || []).map((x) => STAGE_NAMES[x.stage] || x.stage);
-  const status = contextChanges + polishStages > 0
+  let status = contextChanges + polishStages > 0
     ? `处理完成 · 共 ${contextChanges + polishStages} 步改动`
     : "处理完成 · 无需改动";
+  if (llm.enabled && llm.ok && llm.applied) {
+    status += " · LLM 已润色";
+  } else if (llm.enabled && !llm.ok) {
+    status += " · LLM 已回退";
+  }
   setStatus(status, "done");
 }
 
@@ -143,7 +163,7 @@ async function runProcess() {
   showError("");
   const btn = $("run-btn");
   btn.disabled = true;
-  $("run-label").textContent = "正在处理…";
+  $("run-label").textContent = $("enable-llm-polish").checked ? "正在处理（含 LLM 润色）…" : "正在处理…";
   setStatus("处理中", "busy");
 
   const payload = {
@@ -153,6 +173,8 @@ async function runProcess() {
     enable_context: $("enable-context").checked,
     auto_extract: $("auto-extract").checked,
     enable_polish: $("enable-polish").checked,
+    enable_llm_polish: $("enable-llm-polish").checked,
+    llm_style: $("llm-style").value,
     polish_options: {
       normalize_numbers: $("normalize-numbers").checked,
       remove_fillers: $("remove-fillers").checked,

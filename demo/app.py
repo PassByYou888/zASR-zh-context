@@ -13,8 +13,10 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from zasr_zh import process  # noqa: E402
+from zasr_zh.llm_polish import default_llm_config, STYLE_HINTS, _find_pasagent_script  # noqa: E402
 
 DEMO_DIR = ROOT / "demo"
+DEMO_LLM_CONFIG = default_llm_config()
 
 EXAMPLES = [
     {
@@ -42,7 +44,7 @@ EXAMPLES = [
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "zASR-zh-context-demo/0.1"
+    server_version = "zASR-zh-context-demo/0.3"
 
     def log_message(self, fmt, *args):
         # 只记录请求行、状态码，不记录正文、热词或上下文。
@@ -64,7 +66,20 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = self.path.split("?", 1)[0]
         if path == "/api/health":
-            return self._json({"ok": True, "service": "zASR-zh-context", "mode": "offline"})
+            cfg = DEMO_LLM_CONFIG
+            return self._json({
+                "ok": True,
+                "service": "zASR-zh-context",
+                "mode": "offline+optional-llm",
+                "llm_polish": {
+                    "enabled_default": False,
+                    "provider": cfg.get("provider"),
+                    "endpoint": cfg.get("endpoint") or ("ipc:llm_service" if cfg.get("provider") == "pasagent" else "http://127.0.0.1:1234/v1"),
+                    "server_app": cfg.get("server_app"),
+                    "style": cfg.get("style"),
+                    "pasagent_script_found": bool(_find_pasagent_script(cfg)),
+                },
+            })
         if path == "/api/examples":
             return self._json({"ok": True, "examples": EXAMPLES})
         if path in ("/", "/index.html"):
@@ -103,7 +118,12 @@ class Handler(BaseHTTPRequestHandler):
                 prev = [x.strip() for x in prev.splitlines() if x.strip()]
             enable_context = bool(data.get("enable_context", True))
             enable_polish = bool(data.get("enable_polish", True))
+            enable_llm_polish = bool(data.get("enable_llm_polish", False))
             auto_extract = bool(data.get("auto_extract", True))
+            llm_style = str(data.get("llm_style") or "").strip()
+            llm_cfg = dict(DEMO_LLM_CONFIG)
+            if llm_style in STYLE_HINTS:
+                llm_cfg["style"] = llm_style
             po = data.get("polish_options") or {}
             res = process(
                 text,
@@ -115,6 +135,8 @@ class Handler(BaseHTTPRequestHandler):
                 },
                 enable_context=enable_context,
                 enable_polish=enable_polish,
+                enable_llm_polish=enable_llm_polish,
+                llm_config=llm_cfg if enable_llm_polish else None,
                 polish_options={
                     "normalize_numbers": bool(po.get("normalize_numbers", True)),
                     "remove_fillers": bool(po.get("remove_fillers", True)),
@@ -133,7 +155,29 @@ def main():
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--open", action="store_true", help="启动后自动打开默认浏览器")
+    ap.add_argument("--llm-provider", choices=["pasagent", "openai"], help="可选 LLM 润色后端（默认 pasagent）")
+    ap.add_argument("--llm-endpoint", help="pasAgent 端点或 OpenAI 兼容地址")
+    ap.add_argument("--llm-server-app", help="pasAgent v3 服务应用名")
+    ap.add_argument("--llm-model", help="OpenAI 兼容接口模型名")
+    ap.add_argument("--llm-style", choices=sorted(STYLE_HINTS), help="默认 LLM 润色风格")
+    ap.add_argument("--pasagent-root", help="LingoFuse-pasAgent-v3 仓库根目录")
+    ap.add_argument("--llm-timeout", type=float, help="LLM 润色超时秒数")
     args = ap.parse_args()
+    global DEMO_LLM_CONFIG
+    if args.llm_provider:
+        DEMO_LLM_CONFIG["provider"] = args.llm_provider
+    if args.llm_endpoint:
+        DEMO_LLM_CONFIG["endpoint"] = args.llm_endpoint
+    if args.llm_server_app:
+        DEMO_LLM_CONFIG["server_app"] = args.llm_server_app
+    if args.llm_model:
+        DEMO_LLM_CONFIG["model"] = args.llm_model
+    if args.llm_style:
+        DEMO_LLM_CONFIG["style"] = args.llm_style
+    if args.pasagent_root:
+        DEMO_LLM_CONFIG["pasagent_root"] = args.pasagent_root
+    if args.llm_timeout:
+        DEMO_LLM_CONFIG["timeout"] = args.llm_timeout
     server = ThreadingHTTPServer((args.host, args.port), Handler)
     url = f"http://{args.host}:{args.port}"
     print(f"zASR 中文听写工作台已启动：{url}")

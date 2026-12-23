@@ -62,7 +62,16 @@
           <label class="switch-row"><input type="checkbox" id="enable-polish" checked><span class="switch"></span><span>中文润色</span></label>
           <label class="switch-row"><input type="checkbox" id="normalize-numbers" checked><span class="switch"></span><span>数字 / 时间规范</span></label>
           <label class="switch-row"><input type="checkbox" id="remove-fillers" checked><span class="switch"></span><span>去口语赘词</span></label>
+          <label class="switch-row"><input type="checkbox" id="enable-llm-polish"><span class="switch"></span><span>LLM 智能润色（Pascal Agent v3）</span></label>
+          <label class="style-row">润色风格
+            <select id="llm-style">
+              <option value="dictation">忠实整理</option>
+              <option value="meeting">会议记录</option>
+              <option value="note">精简笔记</option>
+            </select>
+          </label>
         </fieldset>
+        <p class="hint">LLM 润色默认关闭；开启后需要本机已启动 Pascal Agent v3 的 LLM 服务（或配置 OpenAI 兼容端点），护栏不通过会自动回退到确定性结果。</p>
 
         <button type="button" class="primary-btn" id="run-btn">
           <span id="run-label">开始纠错与润色</span>
@@ -83,6 +92,7 @@
         <div class="stat-row">
           <div class="stat"><strong id="stat-context">0</strong><span>上下文纠错</span></div>
           <div class="stat"><strong id="stat-polish">0</strong><span>润色阶段</span></div>
+          <div class="stat"><strong id="stat-llm">—</strong><span>LLM 润色</span></div>
           <div class="stat"><strong id="stat-time">—</strong><span>处理耗时</span></div>
         </div>
 
@@ -126,8 +136,8 @@
     </main>
 
     <footer class="foot-note">
-      <p>工作方式：原始识别文本 → 拼音模糊匹配热词（同长度、同音/近音、规范名保护）→ 确定性中文润色。不会自由改写或编造内容。</p>
-      <p>所有文本与上下文只在本机处理，不写入日志、不上传网络。</p>
+      <p>工作方式：原始识别文本 → 拼音模糊匹配热词（同长度、同音/近音、规范名保护）→ 确定性中文润色 →（可选）LLM 智能润色。默认模式不会自由改写或编造内容。</p>
+      <p>默认所有文本只在本机处理，不写入日志、不上传网络；手动开启 LLM 润色时，只发送到你配置的本地或自建 LLM 服务（如 Pascal Agent v3），且结果需通过数字、专名与相似度护栏。</p>
     </footer>
   </div>
   <script src="/app.js"></script>
