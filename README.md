@@ -1,6 +1,6 @@
 # zASR 中文听写工作台（zASR-zh-context）
 
-面向中国用户的普通话语音转写后处理工具：把任意 zASR 后端输出的原始中文识别文本，结合**热词表、别名、参考文本和前几轮对话**纠正同音字与专有名词错误，再做**确定性的中文润色**。
+面向中国用户的普通话语音转写后处理工具：把任意 zASR 后端输出的原始中文识别文本，结合**热词表、别名、参考文本和前几轮对话**纠正同音字与专有名词错误，再做**确定性的中文润色**；需要更自然的书面表达时，可显式开启**可选 LLM 智能润色**，直接对接 **LingoFuse-pasAgent-v3** 的本地 LLM 服务。
 
 它解决两个现实问题：
 
@@ -41,13 +41,21 @@
 - 去口语赘词：句首/停顿后的“嗯、呃、那个，、就是说，”等；不误删“额头上”“那个项目”等实词。
 - 数字、金额、时间、百分比规范化：`五万元 → 50000元`、`下午三点半 → 下午3点半`、`十点十五分 → 10点15分`、`百分之三十 → 30%`；单独“一点”和“我有一点不舒服”保持不变。
 - 标点修复：换行转句界、英文逗号/冒号在中文语境转全角、去除重复标点、补句末标点、按“然后/另外/接下来/所以/但是/而且/最后”等连接词断句。
-- 所有润色阶段可单独关闭，并返回每个阶段的前后对照；不是大模型改写器，不编造内容。
+- 所有润色阶段可单独关闭，并返回每个阶段的前后对照；默认不是大模型改写器，不编造内容。
 
-**3. 本地离线、隐私优先**
+**3. 可选 LLM 智能润色（对接 LingoFuse-pasAgent-v3）**
+
+- 默认关闭；只有显式开启（CLI `--llm-polish`、Web 开关或 Python `enable_llm_polish=True`）才调用 LLM，不开启时与离线版本完全一致。
+- 首选后端是 `LingoFuse-pasAgent-v3` 的 `src/asr_polish.py`：zASR 把确定性润色后的文本通过 LingoFuse 交给正在运行的 `llm_service` / `llm_proxy` / `llm_proxy_tool`，只取最终正文，忽略模型的思考段。
+- 也支持任意 OpenAI 兼容 `/v1/chat/completions` 端点（LM Studio、Ollama、vLLM 等），便于替换模型。
+- 所有 LLM 输出都过防编造护栏：数字/金额/时间必须保留、上下文专名不能丢、长度比例与相似度不能异常、拒答/元话语/思维残留直接丢弃；护栏不通过或服务不可用时自动保留确定性结果，并在 `llm_polish` 字段写明原因。
+- 支持 `dictation`（忠实整理，默认）、`meeting`（会议记录）、`note`（精简笔记）三种提示风格；正式使用仍建议人工复核最终文本。
+
+**4. 本地离线、隐私优先**
 
 - Web 服务只监听本机回环地址，文本、热词、上下文只在内存中处理，不写日志、不上传网络。
 - 服务日志只记录请求行与状态码，不记录正文、热词或上下文。
-- 不依赖任何在线 API。
+- 默认模式不依赖任何在线 API；显式开启 LLM 润色时，文本只发送给你配置的本地或自建 LLM 服务。
 
 ## 快速开始
 
@@ -79,7 +87,7 @@ python -X utf8 demo/app.py --port 8765 --open
 2. 也可以粘贴自己的识别文本；在“热词 / 人名 / 产品名 / 项目名”里一行填一个词，可用 `规范名|常见误写` 指定别名。
 3. “参考文本 / 前几轮对话”选填，写当前项目背景、联系人、会议主题等，会提高相关热词的权重。
 4. 热词框可以留空，只在“参考文本 / 前几轮对话”里写项目背景或人名、产品名清单，程序会自动提取参考词；也可以手动填写热词或 `规范名|常见误写` 别名。
-5. 五个开关分别控制上下文纠错、自动提取参考词、中文润色、数字/时间规范、去口语赘词。
+5. 五个基础开关分别控制上下文纠错、自动提取参考词、中文润色、数字/时间规范、去口语赘词；“LLM 智能润色（Pascal Agent v3）”默认关闭，需要时再勾选并选择润色风格。
 6. 右侧查看最终文本、上下文纠错明细、阶段对照和本次使用的热词；自动提取的词会标“· 自动”，“复制结果”可一键复制最终文本。
 
 ### 方式三：命令行单次处理
@@ -105,7 +113,31 @@ python -X utf8 -m zasr_zh `
 
 其他参数：`--file` 读取 UTF-8 文本文件，`--hotword-file` 每行一个热词，`--previous-talk` 前几轮对话，`--no-auto-context` 关闭从参考文本/前几轮对话自动提取专名，`--no-context` 关闭纠错，`--no-polish` 关闭润色，`--no-numbers` 不规范数字，`--no-fillers` 不去赘词，`--json` 输出完整结构化结果（其中 `context.auto_terms` 是本次自动提取到的参考词）。
 
-### 方式四：作为 Python 库调用
+### 方式四：启用可选 LLM 润色（对接 Pascal Agent v3）
+
+先启动 `LingoFuse-pasAgent-v3` 的 LLM 服务（例如本地 GGUF 模型 `llm_service.py`，或转发到 LM Studio 的 `llm_proxy.py`）：
+
+```powershell
+python -X utf8 <LingoFuse-pasAgent-v3>\src\llm_service.py `
+  --model-path <本地模型.gguf> --endpoint ipc:llm_service --app-name LLM_Service
+```
+
+再在 zASR 中显式开启 LLM 润色（不传 `--llm-polish` 时仍走离线确定性模式）：
+
+```powershell
+python -X utf8 -m zasr_zh `
+  --text "嗯，那个，我们下周接入制谱清盐和通易听物，预算五万元，周三下午三点半开会" `
+  --context "项目：智谱清言接入与通义听悟对比，飞书妙记整理会议。" `
+  --llm-polish --llm-provider pasagent `
+  --pasagent-root <LingoFuse-pasAgent-v3 根目录> --llm-style dictation
+```
+
+- Web 工作台：启动时加 `--pasagent-root <LingoFuse-pasAgent-v3 根目录>`，在页面勾选“LLM 智能润色（Pascal Agent v3）”即可；也可用 `--llm-endpoint`、`--llm-server-app`、`--llm-style` 覆盖默认值。
+- OpenAI 兼容端点：`--llm-provider openai --llm-endpoint http://127.0.0.1:1234/v1 --llm-model <模型名>`；密钥用环境变量 `ZASR_LLM_API_KEY`，不要写进命令行历史。
+- 环境变量：`ZASR_LLM_PROVIDER`、`ZASR_LLM_ENDPOINT`、`ZASR_LLM_SERVER_APP`、`ZASR_LLM_MODEL`、`ZASR_LLM_STYLE`、`ZASR_PASAGENT_ROOT`、`ZASR_LLM_TIMEOUT`、`ZASR_LLM_API_KEY`。
+- 专用说明见 `docs/LLM润色与PascalAgentV3对接.md`。
+
+### 方式五：作为 Python 库调用
 
 ```python
 from zasr_zh import process
@@ -121,6 +153,7 @@ res = process(
 print(res.final)
 print(res.context["changes"])
 print(res.polish["changes"])
+print(res.llm_polish)   # 默认 enabled=False；需要时传 enable_llm_polish=True 与 llm_config
 ```
 
 ## 中文上下文纠错 A/B 实测
@@ -179,7 +212,7 @@ python -X utf8 scripts/stress_zh_context.py --out evidence/zh_context_stress_202
 python -X utf8 -m unittest discover -s tests -v
 ```
 
-当前 22 项测试全部通过，覆盖：模糊音归并、实体同音、无别名纠错、别名与规范名保护、默认不插删字、英文大小写、去赘词边界、去“额头上”不误删、数字/时间、开关关闭、换行句界、端到端流水线、参考文本自动提取与关闭自动提取、各后端原生提示构造/长度限制/不支持标记/结构字符剥离。
+当前 37 项测试全部通过，覆盖：模糊音归并、实体同音、无别名纠错、别名与规范名保护、默认不插删字、英文大小写、去赘词边界、去“额头上”不误删、数字/时间、开关关闭、换行句界、端到端流水线、参考文本自动提取与关闭自动提取、各后端原生提示构造/长度限制/不支持标记/结构字符剥离；新增 LLM 润色护栏（数字/专名/长度/相似度/拒答）、成功应用、失败回退、未知 provider、流水线默认关闭/开启、OpenAI 兼容调用与 pasAgent 脚本定位测试。
 
 ## 目录结构
 
@@ -191,8 +224,9 @@ zASR-zh-context/
     pinyin_fuzzy.py               无声调拼音 + 普通话模糊音归并
     context.py                    热词/别名/参考文本自动提取与区间 DP
     polish.py                     确定性中文润色
+    llm_polish.py                 可选 LLM 润色、pasAgent/OpenAI 适配与防编造护栏
     native.py                     各后端原生提示词构造与能力矩阵
-    pipeline.py                   纠错 → 润色流水线
+    pipeline.py                   纠错 → 确定性润色 → 可选 LLM 润色流水线
     cli.py                        命令行入口
   demo/
     app.py                        本地离线 HTTP 服务（仅标准库）
@@ -204,27 +238,28 @@ zASR-zh-context/
   scripts/native_asr_runner.py    用各后端环境跑原生提示/无提示识别
   scripts/eval_native_prompts.py  原生/后处理/叠加三组 A/B 汇总
   data/zh_context_eval_manifest.json  评测清单
-  tests/test_zasr_zh.py           单元测试
+  tests/test_zasr_zh.py           核心单元测试
+  tests/test_llm_polish.py        LLM 润色与护栏测试
   evidence/                       评测报告、原生 A/B、压测、Web 接口返回、服务日志
   screenshots/                    桌面、会议、手机真实截图
-  docs/                           中文使用指南与研究与设计说明
+  docs/                           中文使用指南、研究与设计说明、LLM 润色与 Pascal Agent v3 对接指南
 ```
 
 ## 已知边界与下一步
 
-- **当前已落地**：跨后端的中文后处理纠错与基础润色、参考文本自动提取专名（默认开启）、100 条 FLEURS 真实普通话朗读句 A/B、自动提取与全局词表反例、长文本压测、Qwen3-ASR / faster-whisper / whisper.cpp 服务层原生 `context` / `hotwords` 透传、中文 Web Demo（桌面/手机）、中文文档与 22 项测试。
+- **当前已落地**：跨后端的中文后处理纠错与基础润色、参考文本自动提取专名（默认开启）、100 条 FLEURS 真实普通话朗读句 A/B、自动提取与全局词表反例、长文本压测、Qwen3-ASR / faster-whisper / whisper.cpp 服务层原生 `context` / `hotwords` 透传、中文 Web Demo（桌面/手机）、中文文档与 37 项测试；阶段四可选 LLM 润色已对接 `LingoFuse-pasAgent-v3` 并通过真实本地模型联调（默认关闭、护栏回退）。
 - **上下文范围**：自动提取只覆盖 jieba 专名、中文引号/书名号内短语和标签枚举；不打通篇无关长文，不做向量检索或语义模型。实测无话题全局大词表会误改普通词，请按当前话题提供参考文本或手动热词。
 - **纠错范围**：只改同长度近音片段，默认不处理多字、少字、语序和整句改写；这是为了零误损采取的保守策略。
 - **评测范围**：中文后处理 100 条来自 FLEURS 朗读句；阶段三在 FLEURS 中文验证集 409 条真实音频里取 20 条含至少 2 个自动提取专名的样本完成 CPU 原生上下文 A/B：faster-whisper `hotwords` CER 16.85→14.73%、实体 80.52→97.40%，`initial_prompt` CER 16.85→14.53%，Qwen3-ASR `context` CER 16.45→15.34%、实体 87.01→97.40%，whisper.cpp `--prompt` 净 CER/实体持平（部分专名变好但混入繁体与间隔号）；叠加后处理后 faster-whisper CER 14.23%、实体 100%。数据见 `evidence/native_eval_20261223_{faster_whisper_hotwords,faster_whisper_prompt,qwen3_asr_prompt,whisper_cpp_prompt}.{json,md}`。本轮本机 CUDA 初始化报 `integrity checks failed`，只能用 CPU；自发性口语、近场噪声、多人会议仍待补。
 - **后端原生上下文**：已核验真实接口并接入 Qwen3-ASR、faster-whisper、whisper.cpp；FireRedASR2-AED 与 sherpa-onnx SenseVoice 不支持原生 prompt/hotword，Vosk 只有限制整句词表的 grammar，三者继续只用后处理兜底。当前原生 A/B 通过各后端官方 Python API / `whisper-cli` 实测；服务层 worker 透传改动已通过 `py_compile`，完整服务联调待 GPU 恢复后补测。
-- **润色范围**：目前是可解释规则润色，不做大模型书面化改写；后续可加“可选 LLM 润色 + 差异确认”，默认仍保持确定性模式。
+- **润色范围**：默认是可解释的规则润色；可显式开启可选 LLM 润色（`LingoFuse-pasAgent-v3` 或 OpenAI 兼容端点）。LLM 结果需通过数字、专名、长度比例与相似度护栏；4B 级小模型仍可能改变分句逻辑关系，正式使用建议更高能力模型并人工复核，默认仍保持确定性模式。
 - **中文默认体验推广**：本项目已中文优先；前面 7 个 zASR 开源仓库的英文 Demo/文档尚未批量改成中文默认或双语入口。
 
 更详细的研究取舍、算法细节、失败案例与分阶段路线见 `docs/研究与设计说明.md`；面向不懂英文用户的操作步骤见 `docs/中文使用指南.md`。
 
 ## English Overview
 
-`zASR-zh-context` is an offline, backend-agnostic Chinese ASR post-processor for Mandarin. It corrects homophones and proper nouns using a hotword/alias glossary with fuzzy pinyin matching and context weighting, then applies deterministic Chinese polishing (fillers, numbers/time, punctuation). On 100 FLEURS Mandarin utterances across five ASR systems, CER dropped by 0.17 to 0.67 percentage points and entity accuracy rose by 3.7 to 13.1 points with zero entity damage. The Web UI and user documentation are Chinese-first by design; run `python -X utf8 demo/app.py --port 8765` and open `http://127.0.0.1:8765`.
+`zASR-zh-context` is an offline-first, backend-agnostic Chinese ASR post-processor for Mandarin. It corrects homophones and proper nouns using a hotword/alias glossary with fuzzy pinyin matching and context weighting, then applies deterministic Chinese polishing (fillers, numbers/time, punctuation). An optional LLM polish stage can call `LingoFuse-pasAgent-v3` or any OpenAI-compatible endpoint; it is disabled by default and guarded by number, proper-noun, length and similarity checks with deterministic fallback. On 100 FLEURS Mandarin utterances across five ASR systems, CER dropped by 0.17 to 0.67 percentage points and entity accuracy rose by 3.7 to 13.1 points with zero entity damage. The Web UI and user documentation are Chinese-first by design; run `python -X utf8 demo/app.py --port 8765` and open `http://127.0.0.1:8765`.
 
 ## 开源协议与第三方声明
 
