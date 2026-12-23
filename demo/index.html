@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>zASR 中文听写工作台</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">声</div>
+        <div>
+          <h1>zASR 中文听写工作台</h1>
+          <p class="subtitle">普通话语音转写 · 可参照上下文纠错 · 中文润色</p>
+        </div>
+      </div>
+      <div class="privacy-badge" title="所有计算在本机完成，文本、热词和参考上下文不会发送到云端">本地离线运行 · 隐私不上传</div>
+    </header>
+
+    <main class="workspace">
+      <section class="card input-card" aria-labelledby="input-title">
+        <div class="card-head">
+          <div>
+            <span class="eyebrow">第一步</span>
+            <h2 id="input-title">粘贴识别结果与上下文</h2>
+          </div>
+          <div class="example-actions">
+            <button type="button" class="ghost-btn" id="example-real">真实 ASR 样例</button>
+            <button type="button" class="ghost-btn" id="example-meeting">会议口语样例</button>
+          </div>
+        </div>
+
+        <label class="field-label" for="asr-text">原始识别文本</label>
+        <textarea id="asr-text" rows="7" placeholder="把语音识别得到的原始文字粘贴到这里……" spellcheck="false"></textarea>
+        <p class="hint" id="example-note">可以直接粘贴，也可以点右上角载入中文示例。</p>
+
+        <div class="context-box">
+          <div class="context-title">
+            <h3>上下文与热词</h3>
+            <span class="small-note">热词一行一个；支持“规范名|常见误写”</span>
+          </div>
+          <div class="context-grid">
+            <div>
+              <label class="field-label" for="hotwords">热词 / 人名 / 产品名 / 项目名</label>
+              <textarea id="hotwords" rows="7" placeholder="智谱清言|制谱清盐&#10;通义听悟&#10;飞书妙记" spellcheck="false"></textarea>
+              <p class="hint">音近字会被校正为规范名；已是规范名的片段不会被改动。</p>
+            </div>
+            <div>
+              <label class="field-label" for="context">参考文本 / 前几轮对话</label>
+              <textarea id="context" rows="7" placeholder="例如：项目背景、联系人名单、会议纪要、术语表……" spellcheck="false"></textarea>
+              <p class="hint">用于在多个同音候选之间判断；留下的人名/地名会自动提取为参考词，仅在本机内存中处理。</p>
+            </div>
+          </div>
+        </div>
+
+        <fieldset class="options" aria-label="处理开关">
+          <label class="switch-row"><input type="checkbox" id="enable-context" checked><span class="switch"></span><span>上下文纠错</span></label>
+          <label class="switch-row"><input type="checkbox" id="auto-extract" checked><span class="switch"></span><span>自动提取参考词</span></label>
+          <label class="switch-row"><input type="checkbox" id="enable-polish" checked><span class="switch"></span><span>中文润色</span></label>
+          <label class="switch-row"><input type="checkbox" id="normalize-numbers" checked><span class="switch"></span><span>数字 / 时间规范</span></label>
+          <label class="switch-row"><input type="checkbox" id="remove-fillers" checked><span class="switch"></span><span>去口语赘词</span></label>
+        </fieldset>
+
+        <button type="button" class="primary-btn" id="run-btn">
+          <span id="run-label">开始纠错与润色</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </button>
+        <p class="error-msg" id="error-msg" role="alert" hidden></p>
+      </section>
+
+      <section class="card result-card" aria-labelledby="result-title" aria-live="polite">
+        <div class="card-head">
+          <div>
+            <span class="eyebrow">第二步</span>
+            <h2 id="result-title">处理结果</h2>
+          </div>
+          <span class="status-pill" id="status-pill">等待处理</span>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat"><strong id="stat-context">0</strong><span>上下文纠错</span></div>
+          <div class="stat"><strong id="stat-polish">0</strong><span>润色阶段</span></div>
+          <div class="stat"><strong id="stat-time">—</strong><span>处理耗时</span></div>
+        </div>
+
+        <div class="result-block final-block">
+          <div class="block-head">
+            <h3>最终文本</h3>
+            <button type="button" class="copy-btn" id="copy-btn">复制结果</button>
+          </div>
+          <div class="final-text" id="final-text">处理后的中文文本会显示在这里。</div>
+        </div>
+
+        <div class="result-block">
+          <div class="block-head">
+            <h3>上下文纠错明细</h3>
+            <span class="small-note" id="change-count">0 处改动</span>
+          </div>
+          <div class="change-list" id="change-list">
+            <p class="empty-line">尚未运行。载入左侧示例后点击“开始纠错与润色”。</p>
+          </div>
+        </div>
+
+        <div class="result-block">
+          <h3>阶段对照</h3>
+          <div class="compare-grid">
+            <div class="compare-item">
+              <span class="compare-label">原始识别</span>
+              <p id="stage-original">—</p>
+            </div>
+            <div class="compare-item">
+              <span class="compare-label">上下文纠错后</span>
+              <p id="stage-corrected">—</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-block compact">
+          <h3>本次使用的热词</h3>
+          <div class="used-hotwords" id="used-hotwords"><span class="empty-line">—</span></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot-note">
+      <p>工作方式：原始识别文本 → 拼音模糊匹配热词（同长度、同音/近音、规范名保护）→ 确定性中文润色。不会自由改写或编造内容。</p>
+      <p>所有文本与上下文只在本机处理，不写入日志、不上传网络。</p>
+    </footer>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
