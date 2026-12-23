@@ -1,0 +1,220 @@
+{
+  "generated_at": "2026-12-23 14:10:19",
+  "health": {
+    "ok": true,
+    "service": "zASR-zh-context",
+    "mode": "offline+optional-llm",
+    "llm_polish": {
+      "enabled_default": false,
+      "provider": "pasagent",
+      "endpoint": "ipc:llm_service",
+      "server_app": "LLM_Service",
+      "style": "dictation",
+      "pasagent_script_found": true
+    }
+  },
+  "llm_off": {
+    "ok": true,
+    "original": "嗯，那个，我们下周要接入制谱清盐和通易听物，再对比飞书庙记，豆包办公这条线由项目组负责，预算五万元，周三下午三点半开会",
+    "context_text": "嗯，那个，我们下周要接入智谱清言和通义听悟，再对比飞书妙记，豆包办公这条线由项目组负责，预算五万元，周三下午三点半开会",
+    "corrected": "嗯，那个，我们下周要接入智谱清言和通义听悟，再对比飞书妙记，豆包办公这条线由项目组负责，预算五万元，周三下午三点半开会",
+    "final": "我们下周要接入智谱清言和通义听悟，再对比飞书妙记，豆包办公这条线由项目组负责，预算50000元，周三下午3点半开会。",
+    "enable_context": true,
+    "enable_polish": true,
+    "context": {
+      "ok": true,
+      "original": "嗯，那个，我们下周要接入制谱清盐和通易听物，再对比飞书庙记，豆包办公这条线由项目组负责，预算五万元，周三下午三点半开会",
+      "text": "嗯，那个，我们下周要接入智谱清言和通义听悟，再对比飞书妙记，豆包办公这条线由项目组负责，预算五万元，周三下午三点半开会",
+      "changed": true,
+      "changes": [
+        {
+          "before": "制谱清盐",
+          "after": "智谱清言",
+          "term": "智谱清言",
+          "kind": "phonetic",
+          "start": 12,
+          "end": 16,
+          "score": 104.5,
+          "similarity": 1.0,
+          "context_hits": 1
+        },
+        {
+          "before": "通易听物",
+          "after": "通义听悟",
+          "term": "通义听悟",
+          "kind": "phonetic",
+          "start": 17,
+          "end": 21,
+          "score": 104.5,
+          "similarity": 1.0,
+          "context_hits": 1
+        },
+        {
+          "before": "飞书庙记",
+          "after": "飞书妙记",
+          "term": "飞书妙记",
+          "kind": "phonetic",
+          "start": 25,
+          "end": 29,
+          "score": 104.5,
+          "similarity": 1.0,
+          "context_hits": 1
+        }
+      ],
+      "candidate_count": 3,
+      "protected_spans": 1,
+      "hotword_count": 4,
+      "auto_terms": [
+        "智谱清言",
+        "通义听悟",
+        "飞书妙记",
+        "豆包办公"
+      ]
+    },
+    "polish": {
+      "ok": true,
+      "original": "嗯，那个，我们下周要接入智谱清言和通义听悟，再对比飞书妙记，豆包办公这条线由项目组负责，预算五万元，周三下午三点半开会",
+      "text": "我们下周要接入智谱清言和通义听悟，再对比飞书妙记，豆包办公这条线由项目组负责，预算50000元，周三下午3点半开会。",
+      "changed": true,
+      "changes": [
+        {
+          "stage": "remove_fillers",
+          "before": "嗯，那个，我们下周要接入智谱清言和通义听悟，再对比飞书妙记，豆包办公这条线由项目组负责，预算五万元，周三下午三点半开会",
+          "after": "我们下周要接入智谱清言和通义听悟，再对比飞书妙记，豆包办公这条线由项目组负责，预算五万元，周三下午三点半开会"
+        },
+        {
+          "stage": "normalize_numbers",
+          "before": "我们下周要接入智谱清言和通义听悟，再对比飞书妙记，豆包办公这条线由项目组负责，预算五万元，周三下午三点半开会",
+          "after": "我们下周要接入智谱清言和通义听悟，再对比飞书妙记，豆包办公这条线由项目组负责，预算50000元，周三下午3点半开会"
+        }
+      ],
+      "options": {
+        "remove_fillers": true,
+        "normalize_numbers": true,
+        "fix_punctuation": true,
+        "add_clause_breaks": true,
+        "terminal_punctuation": true
+      }
+    },
+    "enable_llm_polish": false,
+    "llm_polish": {
+      "enabled": false,
+      "ok": true,
+      "applied": false,
+      "changed": false,
+      "provider": "",
+      "style": "",
+      "original": "我们下周要接入智谱清言和通义听悟，再对比飞书妙记，豆包办公这条线由项目组负责，预算50000元，周三下午3点半开会。",
+      "text": "我们下周要接入智谱清言和通义听悟，再对比飞书妙记，豆包办公这条线由项目组负责，预算50000元，周三下午3点半开会。",
+      "error": "",
+      "guard": {}
+    },
+    "elapsed_ms": 1859.912
+  },
+  "llm_on": {
+    "ok": true,
+    "original": "嗯，那个，我们下周要接入制谱清盐和通易听物，再对比飞书庙记，豆包办公这条线由项目组负责，预算五万元，周三下午三点半开会",
+    "context_text": "嗯，那个，我们下周要接入智谱清言和通义听悟，再对比飞书妙记，豆包办公这条线由项目组负责，预算五万元，周三下午三点半开会",
+    "corrected": "嗯，那个，我们下周要接入智谱清言和通义听悟，再对比飞书妙记，豆包办公这条线由项目组负责，预算五万元，周三下午三点半开会",
+    "final": "我们下周将接入智谱清言和通义听悟，并与飞书妙记、豆包办公进行对比，该项工作由项目组负责，预算为50000元，周三下午3点半开会。",
+    "enable_context": true,
+    "enable_polish": true,
+    "context": {
+      "ok": true,
+      "original": "嗯，那个，我们下周要接入制谱清盐和通易听物，再对比飞书庙记，豆包办公这条线由项目组负责，预算五万元，周三下午三点半开会",
+      "text": "嗯，那个，我们下周要接入智谱清言和通义听悟，再对比飞书妙记，豆包办公这条线由项目组负责，预算五万元，周三下午三点半开会",
+      "changed": true,
+      "changes": [
+        {
+          "before": "制谱清盐",
+          "after": "智谱清言",
+          "term": "智谱清言",
+          "kind": "phonetic",
+          "start": 12,
+          "end": 16,
+          "score": 104.5,
+          "similarity": 1.0,
+          "context_hits": 1
+        },
+        {
+          "before": "通易听物",
+          "after": "通义听悟",
+          "term": "通义听悟",
+          "kind": "phonetic",
+          "start": 17,
+          "end": 21,
+          "score": 104.5,
+          "similarity": 1.0,
+          "context_hits": 1
+        },
+        {
+          "before": "飞书庙记",
+          "after": "飞书妙记",
+          "term": "飞书妙记",
+          "kind": "phonetic",
+          "start": 25,
+          "end": 29,
+          "score": 104.5,
+          "similarity": 1.0,
+          "context_hits": 1
+        }
+      ],
+      "candidate_count": 3,
+      "protected_spans": 1,
+      "hotword_count": 4,
+      "auto_terms": [
+        "智谱清言",
+        "通义听悟",
+        "飞书妙记",
+        "豆包办公"
+      ]
+    },
+    "polish": {
+      "ok": true,
+      "original": "嗯，那个，我们下周要接入智谱清言和通义听悟，再对比飞书妙记，豆包办公这条线由项目组负责，预算五万元，周三下午三点半开会",
+      "text": "我们下周要接入智谱清言和通义听悟，再对比飞书妙记，豆包办公这条线由项目组负责，预算50000元，周三下午3点半开会。",
+      "changed": true,
+      "changes": [
+        {
+          "stage": "remove_fillers",
+          "before": "嗯，那个，我们下周要接入智谱清言和通义听悟，再对比飞书妙记，豆包办公这条线由项目组负责，预算五万元，周三下午三点半开会",
+          "after": "我们下周要接入智谱清言和通义听悟，再对比飞书妙记，豆包办公这条线由项目组负责，预算五万元，周三下午三点半开会"
+        },
+        {
+          "stage": "normalize_numbers",
+          "before": "我们下周要接入智谱清言和通义听悟，再对比飞书妙记，豆包办公这条线由项目组负责，预算五万元，周三下午三点半开会",
+          "after": "我们下周要接入智谱清言和通义听悟，再对比飞书妙记，豆包办公这条线由项目组负责，预算50000元，周三下午3点半开会"
+        }
+      ],
+      "options": {
+        "remove_fillers": true,
+        "normalize_numbers": true,
+        "fix_punctuation": true,
+        "add_clause_breaks": true,
+        "terminal_punctuation": true
+      }
+    },
+    "enable_llm_polish": true,
+    "llm_polish": {
+      "ok": true,
+      "applied": true,
+      "changed": true,
+      "provider": "pasagent",
+      "style": "dictation",
+      "original": "我们下周要接入智谱清言和通义听悟，再对比飞书妙记，豆包办公这条线由项目组负责，预算50000元，周三下午3点半开会。",
+      "text": "我们下周将接入智谱清言和通义听悟，并与飞书妙记、豆包办公进行对比，该项工作由项目组负责，预算为50000元，周三下午3点半开会。",
+      "error": "",
+      "guard": {
+        "ok": true,
+        "reason": "",
+        "similarity": 0.82,
+        "orig_chars": 58,
+        "candidate_chars": 64
+      },
+      "model": "pasagent-v3",
+      "elapsed_ms": 10270.27,
+      "enabled": true
+    },
+    "elapsed_ms": 10277.43
+  }
+}
