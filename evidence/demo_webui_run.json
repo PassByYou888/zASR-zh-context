@@ -1,0 +1,198 @@
+{
+  "date": "2026-12-23",
+  "service": "zASR-zh-context",
+  "mode": "offline",
+  "url": "http://127.0.0.1:8765",
+  "runs": [
+    {
+      "id": "real_asr",
+      "label": "真实 ASR 样例",
+      "description": "FLEURS 普通话测试集第 91 条，WhisperCPP 原始识别；不填热词，仅凭参考文本自动提取专名完成纠错",
+      "request": {
+        "text": "现任议员阿根廷第一夫人克里斯蒂娜·菲尔兰德斯·德·克克纳\n昨晚在距离布以诺斯埃里斯50公里30英里的拉普拉塔市宣布了其总统竞选资格",
+        "hotwords": "",
+        "context_text": "主题：阿根廷总统选举。涉及人物：克里斯蒂娜·费尔南德斯·德·柯克纳。涉及地名：布宜诺斯艾利斯、拉普拉塔市。",
+        "auto_extract": true
+      },
+      "response": {
+        "ok": true,
+        "original": "现任议员阿根廷第一夫人克里斯蒂娜·菲尔兰德斯·德·克克纳\n昨晚在距离布以诺斯埃里斯50公里30英里的拉普拉塔市宣布了其总统竞选资格",
+        "context_text": "现任议员阿根廷第一夫人克里斯蒂娜·费尔南德斯·德·柯克纳\n昨晚在距离布宜诺斯艾利斯50公里30英里的拉普拉塔市宣布了其总统竞选资格",
+        "corrected": "现任议员阿根廷第一夫人克里斯蒂娜·费尔南德斯·德·柯克纳\n昨晚在距离布宜诺斯艾利斯50公里30英里的拉普拉塔市宣布了其总统竞选资格",
+        "final": "现任议员阿根廷第一夫人克里斯蒂娜·费尔南德斯·德·柯克纳。昨晚在距离布宜诺斯艾利斯50公里30英里的拉普拉塔市宣布了其总统竞选资格。",
+        "enable_context": true,
+        "enable_polish": true,
+        "context": {
+          "ok": true,
+          "original": "现任议员阿根廷第一夫人克里斯蒂娜·菲尔兰德斯·德·克克纳\n昨晚在距离布以诺斯埃里斯50公里30英里的拉普拉塔市宣布了其总统竞选资格",
+          "text": "现任议员阿根廷第一夫人克里斯蒂娜·费尔南德斯·德·柯克纳\n昨晚在距离布宜诺斯艾利斯50公里30英里的拉普拉塔市宣布了其总统竞选资格",
+          "changed": true,
+          "changes": [
+            {
+              "before": "菲尔兰德斯",
+              "after": "费尔南德斯",
+              "term": "费尔南德斯",
+              "kind": "phonetic",
+              "start": 17,
+              "end": 22,
+              "score": 104.9,
+              "similarity": 1.0,
+              "context_hits": 1
+            },
+            {
+              "before": "克克纳",
+              "after": "柯克纳",
+              "term": "柯克纳",
+              "kind": "phonetic",
+              "start": 25,
+              "end": 28,
+              "score": 104.1,
+              "similarity": 1.0,
+              "context_hits": 1
+            },
+            {
+              "before": "布以诺斯埃里斯",
+              "after": "布宜诺斯艾利斯",
+              "term": "布宜诺斯艾利斯",
+              "kind": "phonetic",
+              "start": 34,
+              "end": 41,
+              "score": 105.3,
+              "similarity": 1.0,
+              "context_hits": 1
+            }
+          ],
+          "candidate_count": 3,
+          "protected_spans": 4,
+          "hotword_count": 7,
+          "auto_terms": [
+            "阿根廷",
+            "克里斯蒂娜",
+            "费尔南德斯",
+            "柯克纳",
+            "布宜诺斯艾利斯",
+            "拉普拉塔",
+            "拉普拉塔市"
+          ]
+        },
+        "polish": {
+          "ok": true,
+          "original": "现任议员阿根廷第一夫人克里斯蒂娜·费尔南德斯·德·柯克纳\n昨晚在距离布宜诺斯艾利斯50公里30英里的拉普拉塔市宣布了其总统竞选资格",
+          "text": "现任议员阿根廷第一夫人克里斯蒂娜·费尔南德斯·德·柯克纳。昨晚在距离布宜诺斯艾利斯50公里30英里的拉普拉塔市宣布了其总统竞选资格。",
+          "changed": true,
+          "changes": [
+            {
+              "stage": "fix_punctuation",
+              "before": "现任议员阿根廷第一夫人克里斯蒂娜·费尔南德斯·德·柯克纳\n昨晚在距离布宜诺斯艾利斯50公里30英里的拉普拉塔市宣布了其总统竞选资格",
+              "after": "现任议员阿根廷第一夫人克里斯蒂娜·费尔南德斯·德·柯克纳。昨晚在距离布宜诺斯艾利斯50公里30英里的拉普拉塔市宣布了其总统竞选资格"
+            }
+          ],
+          "options": {
+            "remove_fillers": true,
+            "normalize_numbers": true,
+            "fix_punctuation": true,
+            "add_clause_breaks": true,
+            "terminal_punctuation": true
+          }
+        },
+        "elapsed_ms": 1663.079
+      }
+    },
+    {
+      "id": "meeting",
+      "label": "会议口语样例",
+      "description": "模拟会议口语：不填热词，参考文本与前一轮对话自动提取智谱清言、通义听悟、飞书妙记、豆包办公并纠错",
+      "request": {
+        "text": "嗯，那个，我们下周要接入制谱清盐和通易听物，再对比飞书庙记，豆包办公这条线由项目组负责，预算五万元，周三下午三点半开会",
+        "hotwords": "",
+        "context_text": "项目：智谱清言接入与通义听悟对比，飞书妙记整理会议，豆包办公负责会议纪要。",
+        "auto_extract": true
+      },
+      "response": {
+        "ok": true,
+        "original": "嗯，那个，我们下周要接入制谱清盐和通易听物，再对比飞书庙记，豆包办公这条线由项目组负责，预算五万元，周三下午三点半开会",
+        "context_text": "嗯，那个，我们下周要接入智谱清言和通义听悟，再对比飞书妙记，豆包办公这条线由项目组负责，预算五万元，周三下午三点半开会",
+        "corrected": "嗯，那个，我们下周要接入智谱清言和通义听悟，再对比飞书妙记，豆包办公这条线由项目组负责，预算五万元，周三下午三点半开会",
+        "final": "我们下周要接入智谱清言和通义听悟，再对比飞书妙记，豆包办公这条线由项目组负责，预算50000元，周三下午3点半开会。",
+        "enable_context": true,
+        "enable_polish": true,
+        "context": {
+          "ok": true,
+          "original": "嗯，那个，我们下周要接入制谱清盐和通易听物，再对比飞书庙记，豆包办公这条线由项目组负责，预算五万元，周三下午三点半开会",
+          "text": "嗯，那个，我们下周要接入智谱清言和通义听悟，再对比飞书妙记，豆包办公这条线由项目组负责，预算五万元，周三下午三点半开会",
+          "changed": true,
+          "changes": [
+            {
+              "before": "制谱清盐",
+              "after": "智谱清言",
+              "term": "智谱清言",
+              "kind": "phonetic",
+              "start": 12,
+              "end": 16,
+              "score": 106.5,
+              "similarity": 1.0,
+              "context_hits": 2
+            },
+            {
+              "before": "通易听物",
+              "after": "通义听悟",
+              "term": "通义听悟",
+              "kind": "phonetic",
+              "start": 17,
+              "end": 21,
+              "score": 106.5,
+              "similarity": 1.0,
+              "context_hits": 2
+            },
+            {
+              "before": "飞书庙记",
+              "after": "飞书妙记",
+              "term": "飞书妙记",
+              "kind": "phonetic",
+              "start": 25,
+              "end": 29,
+              "score": 104.5,
+              "similarity": 1.0,
+              "context_hits": 1
+            }
+          ],
+          "candidate_count": 3,
+          "protected_spans": 1,
+          "hotword_count": 4,
+          "auto_terms": [
+            "智谱清言",
+            "通义听悟",
+            "飞书妙记",
+            "豆包办公"
+          ]
+        },
+        "polish": {
+          "ok": true,
+          "original": "嗯，那个，我们下周要接入智谱清言和通义听悟，再对比飞书妙记，豆包办公这条线由项目组负责，预算五万元，周三下午三点半开会",
+          "text": "我们下周要接入智谱清言和通义听悟，再对比飞书妙记，豆包办公这条线由项目组负责，预算50000元，周三下午3点半开会。",
+          "changed": true,
+          "changes": [
+            {
+              "stage": "remove_fillers",
+              "before": "嗯，那个，我们下周要接入智谱清言和通义听悟，再对比飞书妙记，豆包办公这条线由项目组负责，预算五万元，周三下午三点半开会",
+              "after": "我们下周要接入智谱清言和通义听悟，再对比飞书妙记，豆包办公这条线由项目组负责，预算五万元，周三下午三点半开会"
+            },
+            {
+              "stage": "normalize_numbers",
+              "before": "我们下周要接入智谱清言和通义听悟，再对比飞书妙记，豆包办公这条线由项目组负责，预算五万元，周三下午三点半开会",
+              "after": "我们下周要接入智谱清言和通义听悟，再对比飞书妙记，豆包办公这条线由项目组负责，预算50000元，周三下午3点半开会"
+            }
+          ],
+          "options": {
+            "remove_fillers": true,
+            "normalize_numbers": true,
+            "fix_punctuation": true,
+            "add_clause_breaks": true,
+            "terminal_punctuation": true
+          }
+        },
+        "elapsed_ms": 24.483
+      }
+    }
+  ]
+}
