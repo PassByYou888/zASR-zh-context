@@ -1,5 +1,8 @@
 # zASR 中文听写工作台（zASR-zh-context）
 
+> **Z 系开源项目导航**：本项目属于 Z 系开源生态。项目入口 [zpascal.net/capabilities.html?cat=voice](https://zpascal.net/capabilities.html?cat=voice) · 能力与下载总览 [zpascal.net](https://zpascal.net/) · 桌面工作台 [Z-Studio](https://zpascal.net/zstudio.html) · 开源主页 [GitHub @PassByYou888](https://github.com/PassByYou888) · 问题反馈 [Issues](https://github.com/PassByYou888/zASR-zh-context/issues)
+
+
 面向中国用户的普通话语音转写后处理工具：把任意 zASR 后端输出的原始中文识别文本，结合**热词表、别名、参考文本和前几轮对话**纠正同音字与专有名词错误，再做**确定性的中文润色**；需要更自然的书面表达时，可显式开启**可选 LLM 智能润色**，直接对接 **LingoFuse-pasAgent-v3** 的本地 LLM 服务。
 
 它解决两个现实问题：
@@ -264,3 +267,15 @@ zASR-zh-context/
 ## 开源协议与第三方声明
 
 本项目自有代码与文档采用 Apache License 2.0，完整文本见 `LICENSE`。依赖组件与 FLEURS 数据来源见 `THIRD_PARTY_NOTICES.md`；本仓库不包含任何 ASR 模型权重，用户需按所接后端的许可自行下载模型。平台支持边界见 `PLATFORM_COMPATIBILITY.md`。
+
+## 授权与法律风险自评清单
+
+> 本清单为工程自评，不构成法律意见，也不构成权利无瑕疵担保；使用或分发前请阅读根 `LICENSE`、`THIRD_PARTY_NOTICES.md` 与 `LICENSES/`。
+
+- **根许可**：Apache-2.0（见根目录 `LICENSE`）；第三方组件保留其原许可。
+- **源码再分发**：保留根 `LICENSE`、版权声明、源文件头归属与第三方许可提示；修改第三方文件须保留原声明并注明修改。
+- **二进制与模型分发**：随包附带本仓库的许可与第三方声明；若 Release 附件包含第三方库/模型，按上游要求附带其许可全文与归属。
+- **商业/闭源分发**：核对根许可与全部第三方许可的署名、源代码提供、专利及再分发义务。
+- **专利与标准**：如涉及编解码、算法、模型或行业标准，仓库许可不授予专利许可，商业分发前自行做 FTO/专利评估。
+- **无担保**：软件按“现状”提供，不附带适销性、特定用途适用性或不侵权担保，使用风险自担。
+- **结论**：如不能接受上述任一残余风险，请先替换相关组件、取得授权或停止使用/分发。
