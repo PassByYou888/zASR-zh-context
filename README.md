@@ -1,5 +1,7 @@
 # zASR 中文听写工作台（zASR-zh-context）
 
+
+> 简体中文 | English version: [README_en.md](README_en.md)
 > **Z 系开源项目导航**：本项目属于 Z 系开源生态。项目入口 [zpascal.net/capabilities.html?cat=voice](https://zpascal.net/capabilities.html?cat=voice) · 能力与下载总览 [zpascal.net](https://zpascal.net/) · 桌面工作台 [Z-Studio](https://zpascal.net/zstudio.html) · 开源主页 [GitHub @PassByYou888](https://github.com/PassByYou888) · 问题反馈 [Issues](https://github.com/PassByYou888/zASR-zh-context/issues)
 
 
@@ -259,10 +261,6 @@ zASR-zh-context/
 - **中文默认体验推广**：本项目已中文优先；前面 7 个 zASR 开源仓库的英文 Demo/文档尚未批量改成中文默认或双语入口。
 
 更详细的研究取舍、算法细节、失败案例与分阶段路线见 `docs/研究与设计说明.md`；面向不懂英文用户的操作步骤见 `docs/中文使用指南.md`。
-
-## English Overview
-
-`zASR-zh-context` is an offline-first, backend-agnostic Chinese ASR post-processor for Mandarin. It corrects homophones and proper nouns using a hotword/alias glossary with fuzzy pinyin matching and context weighting, then applies deterministic Chinese polishing (fillers, numbers/time, punctuation). An optional LLM polish stage can call `LingoFuse-pasAgent-v3` or any OpenAI-compatible endpoint; it is disabled by default and guarded by number, proper-noun, length and similarity checks with deterministic fallback. On 100 FLEURS Mandarin utterances across five ASR systems, CER dropped by 0.17 to 0.67 percentage points and entity accuracy rose by 3.7 to 13.1 points with zero entity damage. The Web UI and user documentation are Chinese-first by design; run `python -X utf8 demo/app.py --port 8765` and open `http://127.0.0.1:8765`.
 
 ## 开源协议与第三方声明
 
