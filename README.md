@@ -1,9 +1,8 @@
 # zASR 中文听写工作台（zASR-zh-context）
 
-
-> 简体中文 | English version: [README_en.md](README_en.md)
 > **Z 系开源项目导航**：本项目属于 Z 系开源生态。项目入口 [zpascal.net/capabilities.html?cat=voice](https://zpascal.net/capabilities.html?cat=voice) · 能力与下载总览 [zpascal.net](https://zpascal.net/) · 桌面工作台 [Z-Studio](https://zpascal.net/zstudio.html) · 开源主页 [GitHub @PassByYou888](https://github.com/PassByYou888) · 问题反馈 [Issues](https://github.com/PassByYou888/zASR-zh-context/issues)
 
+> 中文版：[README.md](README.md) | English version: [README_en.md](README_en.md)
 
 面向中国用户的普通话语音转写后处理工具：把任意 zASR 后端输出的原始中文识别文本，结合**热词表、别名、参考文本和前几轮对话**纠正同音字与专有名词错误，再做**确定性的中文润色**；需要更自然的书面表达时，可显式开启**可选 LLM 智能润色**，直接对接 **LingoFuse-pasAgent-v3** 的本地 LLM 服务。
 
