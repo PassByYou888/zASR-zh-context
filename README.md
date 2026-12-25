@@ -279,3 +279,11 @@ zASR-zh-context/
 - **专利与标准**：如涉及编解码、算法、模型或行业标准，仓库许可不授予专利许可，商业分发前自行做 FTO/专利评估。
 - **无担保**：软件按“现状”提供，不附带适销性、特定用途适用性或不侵权担保，使用风险自担。
 - **结论**：如不能接受上述任一残余风险，请先替换相关组件、取得授权或停止使用/分发。
+
+<!-- ZMODELS:START -->
+## 可用大模型（ModelScope PassByYou888）
+
+本项目的本地大模型由 [PassByYou888](https://www.modelscope.cn/organization/PassByYou888) 托管在 ModelScope，共 14 个适用模型；每个模型在本项目中的作用、原始发源地（上游）、许可与下载命令见 [MODELS.md](MODELS.md)，网站存档见 [zpascal.net/models.html](https://zpascal.net/models.html)。
+
+适用模型：`qwen3-4b-instruct-2507-gguf`、`campplus-3dspeaker-16k`、`qwen3-8b-gguf`、`frcrn-ans-cirm-16k`、`emotion2vec-plus-large`、`zipformer-audio-tagging`、`moss-tts-nano-100m`、`vibevoice-1.5b`、`moss-ttsd-v0.5`、`dolphin-cn-dialect-base`、`dolphin-small`、`tele-speech-asr1.0-base`、`seaco-paraformer-large`、`belle-whisper-large-v3-turbo-zh-ct2`
+<!-- ZMODELS:END -->
