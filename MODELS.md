@@ -1,6 +1,6 @@
 # zASR-zh-context 可用大模型（ModelScope PassByYou888）
 
-> 仓库：https://github.com/PassByYou888/zASR-zh-context ｜ 更新：2026-12-25 ｜ 适用模型：14 个
+> 仓库：https://github.com/PassByYou888/zASR-zh-context ｜ 更新：2026-12-26 ｜ 适用模型：20 个
 >
 > 本文件由 Z 系通用大模型库存档同一数据源（zmodels.json）生成。网站存档：https://zpascal.net/models.html ｜ ModelScope 总档案：https://www.modelscope.cn/datasets/PassByYou888/z-model-library-archive
 
@@ -26,6 +26,12 @@
 - `tele-speech-asr1.0-base` — 语音转文字（1.34 GiB）
 - `seaco-paraformer-large` — 语音转文字（951.9 MiB）
 - `belle-whisper-large-v3-turbo-zh-ct2` — 语音转文字（779.9 MiB）
+- `glm-asr-nano-2512` — 语音转文字（4.21 GiB）
+- `dolphin-cn-dialect-small` — 语音转文字（1.65 GiB）
+- `chinese-wav2vec2-base` — 语音表征（1.77 GiB）
+- `speech-eres2netv2-sv-zh-cn-16k` — 声纹识别（68.4 MiB）
+- `speech-campplus-speaker-diarization-common` — 说话人日志（310.5 MiB）
+- `tele-speech-asr1.0-large-kespeech` — 语音转文字（3.55 GiB）
 
 ## 模型清单与在本项目中的作用
 
@@ -183,6 +189,72 @@
 - 许可：Apache-2.0（基座 BELLE-whisper-large-v3-turbo-zh 为 Apache-2.0，转换仓同标注）（可商用）
 - 下载：`modelscope download --model PassByYou888/belle-whisper-large-v3-turbo-zh-ct2 --local_dir ./models/belle-whisper-large-v3-turbo-zh-ct2`
 - 单模型存档：https://www.modelscope.cn/models/PassByYou888/belle-whisper-large-v3-turbo-zh-ct2 ｜ 模型仓 ARCHIVE.md ｜ 总档案 models/belle-whisper-large-v3-turbo-zh-ct2.md
+
+### 15. GLM-ASR-Nano-2512 中英粤方言语音识别
+
+- ModelScope 仓库：[PassByYou888/glm-asr-nano-2512](https://www.modelscope.cn/models/PassByYou888/glm-asr-nano-2512)
+- 在本项目的作用：中文听写工作台高精度识别后端候选
+- 模型作用（通用）：智谱开源的 1.5B 语音识别模型（约 4.21 GiB）：中英双语，重点优化粤语等方言与低音量/耳语场景；中文基准表现强，补 zASR 高精度中文 ASR 大档。
+- 任务类型 / 批次：语音转文字（Speech-to-Text (ASR)） · 第 5 批 · 7 个文件 · 4.21 GiB
+- 原始发源地（上游）：ZhipuAI/GLM-ASR-Nano-2512（ModelScope 上游官方 / 镜像仓） — https://www.modelscope.cn/models/ZhipuAI/GLM-ASR-Nano-2512
+- 许可：MIT（可商用）
+- 下载：`modelscope download --model PassByYou888/glm-asr-nano-2512 --local_dir ./models/glm-asr-nano-2512`
+- 单模型存档：https://www.modelscope.cn/models/PassByYou888/glm-asr-nano-2512 ｜ 模型仓 ARCHIVE.md ｜ 总档案 models/glm-asr-nano-2512.md
+
+### 16. Dolphin-CN-Dialect-small 中文 22 方言轻量识别
+
+- ModelScope 仓库：[PassByYou888/dolphin-cn-dialect-small](https://www.modelscope.cn/models/PassByYou888/dolphin-cn-dialect-small)
+- 在本项目的作用：中文听写工作台方言/轻量转写后端
+- 模型作用（通用）：Dataocean AI 与清华 Dolphin-CN-Dialect 轻量档（约 1.65 GiB）：普通话 + 22 种中文方言，支持流式/非流式、热词偏置与多语继承，补方言 ASR 端侧轻量档（base 档已在库）。
+- 任务类型 / 批次：语音转文字（Speech-to-Text (ASR)） · 第 5 批 · 4 个文件 · 1.65 GiB
+- 原始发源地（上游）：DataoceanAI/Dolphin-CN-Dialect-small（ModelScope 上游官方 / 镜像仓） — https://www.modelscope.cn/models/DataoceanAI/Dolphin-CN-Dialect-small
+- 许可：Apache-2.0（可商用）
+- 下载：`modelscope download --model PassByYou888/dolphin-cn-dialect-small --local_dir ./models/dolphin-cn-dialect-small`
+- 单模型存档：https://www.modelscope.cn/models/PassByYou888/dolphin-cn-dialect-small ｜ 模型仓 ARCHIVE.md ｜ 总档案 models/dolphin-cn-dialect-small.md
+
+### 17. Chinese-Wav2Vec2-Base 中文语音表征
+
+- ModelScope 仓库：[PassByYou888/chinese-wav2vec2-base](https://www.modelscope.cn/models/PassByYou888/chinese-wav2vec2-base)
+- 在本项目的作用：中文听写工作台自训练/领域微调底座
+- 模型作用（通用）：腾讯游戏多媒体开源的中文自监督语音表征模型（约 1.77 GiB）：在 10k 小时 WenetSpeech L 上预训练，含 HuggingFace 与 Fairseq 两种权重；需微调后用于 ASR/说话人任务，补中文语音基础底座空白。
+- 任务类型 / 批次：语音表征（Speech Representation） · 第 5 批 · 5 个文件 · 1.77 GiB
+- 原始发源地（上游）：TencentGameMate/chinese-wav2vec2-base（ModelScope 上游官方 / 镜像仓） — https://www.modelscope.cn/models/TencentGameMate/chinese-wav2vec2-base
+- 许可：MIT（可商用）
+- 下载：`modelscope download --model PassByYou888/chinese-wav2vec2-base --local_dir ./models/chinese-wav2vec2-base`
+- 单模型存档：https://www.modelscope.cn/models/PassByYou888/chinese-wav2vec2-base ｜ 模型仓 ARCHIVE.md ｜ 总档案 models/chinese-wav2vec2-base.md
+
+### 18. ERes2NetV2 中文说话人确认 16k
+
+- ModelScope 仓库：[PassByYou888/speech-eres2netv2-sv-zh-cn-16k](https://www.modelscope.cn/models/PassByYou888/speech-eres2netv2-sv-zh-cn-16k)
+- 在本项目的作用：中文听写工作台说话人区分与校对
+- 模型作用（通用）：阿里达摩院 3D-Speaker ERes2NetV2 中文通用说话人确认模型（约 68.4 MiB）：增强短时说话人识别，输入 16k 音频输出说话人嵌入；与 CAM++ 3D-Speaker 互补，用于声纹核验与聚类。
+- 任务类型 / 批次：声纹识别（Speaker Verification） · 第 5 批 · 1 个文件 · 68.4 MiB
+- 原始发源地（上游）：iic/speech_eres2netv2_sv_zh-cn_16k-common（ModelScope 上游官方 / 镜像仓） — https://www.modelscope.cn/models/iic/speech_eres2netv2_sv_zh-cn_16k-common
+- 许可：Apache-2.0（可商用）
+- 下载：`modelscope download --model PassByYou888/speech-eres2netv2-sv-zh-cn-16k --local_dir ./models/speech-eres2netv2-sv-zh-cn-16k`
+- 单模型存档：https://www.modelscope.cn/models/PassByYou888/speech-eres2netv2-sv-zh-cn-16k ｜ 模型仓 ARCHIVE.md ｜ 总档案 models/speech-eres2netv2-sv-zh-cn-16k.md
+
+### 19. CAM++ 说话人日志（多人对话角色区分）
+
+- ModelScope 仓库：[PassByYou888/speech-campplus-speaker-diarization-common](https://www.modelscope.cn/models/PassByYou888/speech-campplus-speaker-diarization-common)
+- 在本项目的作用：中文听写工作台按发言人分段整理
+- 模型作用（通用）：阿里达摩院 CAM++ 说话人日志系统（约 325 MiB）：VAD + 分段 + CAM++ 声纹 + 聚类，自动识别对话人数并输出说话人时间段；附 ONNX 人脸/主动说话人检测组件，适合会议、客服、采访等多说话人场景。
+- 任务类型 / 批次：说话人日志（Speaker Diarization） · 第 5 批 · 5 个文件 · 310.5 MiB
+- 原始发源地（上游）：iic/speech_campplus_speaker-diarization_common（ModelScope 上游官方 / 镜像仓） — https://www.modelscope.cn/models/iic/speech_campplus_speaker-diarization_common
+- 许可：Apache-2.0（可商用）
+- 下载：`modelscope download --model PassByYou888/speech-campplus-speaker-diarization-common --local_dir ./models/speech-campplus-speaker-diarization-common`
+- 单模型存档：https://www.modelscope.cn/models/PassByYou888/speech-campplus-speaker-diarization-common ｜ 模型仓 ARCHIVE.md ｜ 总档案 models/speech-campplus-speaker-diarization-common.md
+
+### 20. TeleSpeech-ASR1.0-Large-KeSpeech 中文方言微调
+
+- ModelScope 仓库：[PassByYou888/tele-speech-asr1.0-large-kespeech](https://www.modelscope.cn/models/PassByYou888/tele-speech-asr1.0-large-kespeech)
+- 在本项目的作用：中文听写工作台方言大档识别候选
+- 模型作用（通用）：中国电信 TeleAI 星辰语音 1.0 的 large 档 KeSpeech 微调模型（约 3.55 GiB）：在 0.3B 预训练底座上用 KeSpeech 8 种中文方言有监督微调，可直接做方言 ASR；base 档已在库，本仓补 large 微调档。
+- 任务类型 / 批次：语音转文字（Speech-to-Text (ASR)） · 第 5 批 · 2 个文件 · 3.55 GiB
+- 原始发源地（上游）：TeleAI/TeleSpeech-ASR1.0（ModelScope 上游官方 / 镜像仓） — https://www.modelscope.cn/models/TeleAI/TeleSpeech-ASR1.0
+- 许可：Apache-2.0（可商用）
+- 下载：`modelscope download --model PassByYou888/tele-speech-asr1.0-large-kespeech --local_dir ./models/tele-speech-asr1.0-large-kespeech`
+- 单模型存档：https://www.modelscope.cn/models/PassByYou888/tele-speech-asr1.0-large-kespeech ｜ 模型仓 ARCHIVE.md ｜ 总档案 models/tele-speech-asr1.0-large-kespeech.md
 
 ## 相关链接
 

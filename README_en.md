@@ -280,7 +280,7 @@ This project's own code and documentation use the Apache License 2.0, full text 
 <!-- ZMODELS:START -->
 ## Available Models (ModelScope PassByYou888)
 
-The local models used by this project are hosted by [PassByYou888](https://www.modelscope.cn/organization/PassByYou888) on ModelScope (14 applicable models). See [MODELS.md](MODELS.md) for each model's role in this project, upstream origin, license and download command. Web archive: [zpascal.net/models.html](https://zpascal.net/models.html).
+The local models used by this project are hosted by [PassByYou888](https://www.modelscope.cn/organization/PassByYou888) on ModelScope (20 applicable models). See [MODELS.md](MODELS.md) for each model's role in this project, upstream origin, license and download command. Web archive: [zpascal.net/models.html](https://zpascal.net/models.html).
 
-Applicable models: `qwen3-4b-instruct-2507-gguf`, `campplus-3dspeaker-16k`, `qwen3-8b-gguf`, `frcrn-ans-cirm-16k`, `emotion2vec-plus-large`, `zipformer-audio-tagging`, `moss-tts-nano-100m`, `vibevoice-1.5b`, `moss-ttsd-v0.5`, `dolphin-cn-dialect-base`, `dolphin-small`, `tele-speech-asr1.0-base`, `seaco-paraformer-large`, `belle-whisper-large-v3-turbo-zh-ct2`
+Applicable models: `qwen3-4b-instruct-2507-gguf`, `campplus-3dspeaker-16k`, `qwen3-8b-gguf`, `frcrn-ans-cirm-16k`, `emotion2vec-plus-large`, `zipformer-audio-tagging`, `moss-tts-nano-100m`, `vibevoice-1.5b`, `moss-ttsd-v0.5`, `dolphin-cn-dialect-base`, `dolphin-small`, `tele-speech-asr1.0-base`, `seaco-paraformer-large`, `belle-whisper-large-v3-turbo-zh-ct2`, `glm-asr-nano-2512`, `dolphin-cn-dialect-small`, `chinese-wav2vec2-base`, `speech-eres2netv2-sv-zh-cn-16k`, `speech-campplus-speaker-diarization-common`, `tele-speech-asr1.0-large-kespeech`
 <!-- ZMODELS:END -->
